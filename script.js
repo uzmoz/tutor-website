@@ -44,13 +44,17 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentStep = 0;
     let stepAutoplay;
 
-    function goToStep(index) {
+    function setActive(index) {
         currentStep = index;
-        stepsTrack.style.transform = `translateX(-${index * 100}%)`;
         stepCards.forEach(c => c.classList.remove('active'));
         stepDots.forEach(d => d.classList.remove('active'));
         stepCards[index].classList.add('active');
         stepDots[index].classList.add('active');
+    }
+
+    function goToStep(index) {
+        stepsTrack.scrollTo({ left: stepCards[index].offsetLeft, behavior: 'smooth' });
+        setActive(index);
     }
 
     stepDots.forEach(dot => {
@@ -72,16 +76,42 @@ document.addEventListener('DOMContentLoaded', () => {
         // Pause on hover
         stepsTrack.addEventListener('mouseenter', () => clearInterval(stepAutoplay));
         stepsTrack.addEventListener('mouseleave', resetAutoplay);
-        // Swipe support
-        let touchStartX = 0;
-        stepsTrack.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; clearInterval(stepAutoplay); }, { passive: true });
-        stepsTrack.addEventListener('touchend', e => {
-            const diff = touchStartX - e.changedTouches[0].clientX;
-            if (Math.abs(diff) > 50) {
-                goToStep(diff > 0 ? Math.min(currentStep + 1, stepCards.length - 1) : Math.max(currentStep - 1, 0));
-            }
-            resetAutoplay();
+
+        // Keep dots/active card in sync with manual scrolling (touch, trackpad, drag)
+        let scrollSyncTimeout;
+        stepsTrack.addEventListener('scroll', () => {
+            clearInterval(stepAutoplay);
+            clearTimeout(scrollSyncTimeout);
+            scrollSyncTimeout = setTimeout(() => {
+                const index = Math.round(stepsTrack.scrollLeft / stepsTrack.clientWidth);
+                setActive(Math.max(0, Math.min(index, stepCards.length - 1)));
+                resetAutoplay();
+            }, 120);
         }, { passive: true });
+
+        // Click-and-drag scrolling for desktop mouse users
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartScrollLeft = 0;
+
+        stepsTrack.addEventListener('mousedown', e => {
+            isDragging = true;
+            stepsTrack.classList.add('dragging');
+            dragStartX = e.pageX;
+            dragStartScrollLeft = stepsTrack.scrollLeft;
+        });
+
+        window.addEventListener('mousemove', e => {
+            if (!isDragging) return;
+            e.preventDefault();
+            stepsTrack.scrollLeft = dragStartScrollLeft - (e.pageX - dragStartX);
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            stepsTrack.classList.remove('dragging');
+        });
     }
 
     // === GALLERY EXPANSION SETUP ===
