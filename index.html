@@ -107,13 +107,13 @@
       <p class="lead ru" hidden>Индивидуальные онлайн-уроки для подростков и взрослых. Упор на разговорную практику, подготовку к экзаменам и карьерный рост в поддерживающей атмосфере.</p>
 
       <div class="cta-group">
-        <a href="https://t.me/uzmoz" target="_blank" rel="noopener noreferrer" class="btn primary en" aria-label="Book a free trial lesson via Telegram">
+        <a href="https://t.me/uzmoz" target="_blank" rel="noopener noreferrer" class="btn primary en" id="hero-cta-en" aria-label="Book a free trial lesson via Telegram">
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.2-.9-.6-1.6-1.5-1.2L2.6 10c-1 .4-.9 1.8.1 2.1l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.7.5 1.7.1 1.9-.7l1.8-15.8zM9.2 13.7l8.3-5.2-6.6 6.4-.3 2.9-1.4-4.1z"/></svg>
-          Book Free Trial
+          <span class="cta-label">Book Free Trial</span>
         </a>
-        <a href="https://t.me/uzmoz" target="_blank" rel="noopener noreferrer" class="btn primary ru" hidden aria-label="Записаться на бесплатный урок в Telegram">
+        <a href="https://t.me/uzmoz" target="_blank" rel="noopener noreferrer" class="btn primary ru" id="hero-cta-ru" hidden aria-label="Записаться на бесплатный урок в Telegram">
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.2-.9-.6-1.6-1.5-1.2L2.6 10c-1 .4-.9 1.8.1 2.1l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.7.5 1.7.1 1.9-.7l1.8-15.8zM9.2 13.7l8.3-5.2-6.6 6.4-.3 2.9-1.4-4.1z"/></svg>
-          Пробный урок бесплатно
+          <span class="cta-label">Пробный урок бесплатно</span>
         </a>
         <a href="#pricing" class="btn secondary en">See Pricing</a>
         <a href="#pricing" class="btn secondary ru" hidden>Стоимость</a>
@@ -121,7 +121,7 @@
     </div>
 
     <div class="hero-image">
-      <img src="photo.jpg" alt="Nick Shubin — Professional English Tutor" width="280" height="280" loading="eager" fetchpriority="high">
+      <img id="hero-photo" src="photo.jpg" alt="Nick Shubin — Professional English Tutor" width="280" height="280" loading="eager" fetchpriority="high">
     </div>
   </div>
 </header>
@@ -471,6 +471,16 @@
     <img id="lightbox-img" src="" alt="" class="lightbox-img">
     <p id="lightbox-caption" class="lightbox-caption"></p>
   </div>
+</div>
+
+<!-- Posh British Mode Easter Egg Toast -->
+<div id="posh-toast" class="posh-toast" role="status" aria-live="polite" hidden>
+  <span class="posh-toast-text en">🇬🇧 Jolly good! You unlocked Posh British Mode.</span>
+  <span class="posh-toast-text ru" hidden>🇬🇧 Восхитительно! Включён режим британского джентльмена.</span>
+  <button type="button" id="posh-exit-btn" class="posh-exit-btn">
+    <span class="en">Back to Normal</span>
+    <span class="ru" hidden>Вернуть как было</span>
+  </button>
 </div>
 
 <script src="script.js"></script>

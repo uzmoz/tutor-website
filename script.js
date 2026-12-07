@@ -324,4 +324,106 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // === POSH BRITISH MODE EASTER EGG ===
+  const heroPhoto = document.getElementById('hero-photo');
+  const poshToast = document.getElementById('posh-toast');
+  const poshExitBtn = document.getElementById('posh-exit-btn');
+
+  if (heroPhoto && poshToast && poshExitBtn) {
+    const heroTargets = {
+      badgeEn: document.querySelector('.hero .badge.en'),
+      badgeRu: document.querySelector('.hero .badge.ru'),
+      h1En: document.querySelector('.hero h1 .en'),
+      h1Ru: document.querySelector('.hero h1 .ru'),
+      leadEn: document.querySelector('.hero .lead.en'),
+      leadRu: document.querySelector('.hero .lead.ru'),
+      ctaEn: document.querySelector('#hero-cta-en .cta-label'),
+      ctaRu: document.querySelector('#hero-cta-ru .cta-label')
+    };
+
+    const originalCopy = {
+      badgeEn: heroTargets.badgeEn ? heroTargets.badgeEn.textContent : '',
+      badgeRu: heroTargets.badgeRu ? heroTargets.badgeRu.textContent : '',
+      h1En: heroTargets.h1En ? heroTargets.h1En.innerHTML : '',
+      h1Ru: heroTargets.h1Ru ? heroTargets.h1Ru.innerHTML : '',
+      leadEn: heroTargets.leadEn ? heroTargets.leadEn.textContent : '',
+      leadRu: heroTargets.leadRu ? heroTargets.leadRu.textContent : '',
+      ctaEn: heroTargets.ctaEn ? heroTargets.ctaEn.textContent : '',
+      ctaRu: heroTargets.ctaRu ? heroTargets.ctaRu.textContent : ''
+    };
+
+    const poshCopy = {
+      badgeEn: '6+ Years Experience • MSU Alumnus • Tea Enthusiast 🫖',
+      badgeRu: '6+ лет опыта • Выпускник МГУ • Ценитель файф-о-клока 🫖',
+      h1En: 'Master <span class="gradient-text">the King’s English</span> with a Splendid Chap',
+      h1Ru: 'Освойте <span class="gradient-text">королевский английский</span>, милостивый государь',
+      leadEn: 'Bespoke online tuition for discerning teens and adults. Jolly good pronunciation, smashing IELTS scores, and rather brilliant career prospects.',
+      leadRu: 'Изысканные онлайн-уроки для подростков и взрослых. Безупречный акцент, блестящий IELTS и весьма достойный карьерный взлёт.',
+      ctaEn: 'Fancy a Free Trial, Old Sport?',
+      ctaRu: 'Отведать пробный урок'
+    };
+
+    let isPosh = false;
+
+    function setPoshMode(enabled) {
+      isPosh = enabled;
+      const copy = enabled ? poshCopy : originalCopy;
+      document.body.classList.toggle('posh-mode', enabled);
+      poshToast.hidden = !enabled;
+
+      if (heroTargets.badgeEn) heroTargets.badgeEn.textContent = copy.badgeEn;
+      if (heroTargets.badgeRu) heroTargets.badgeRu.textContent = copy.badgeRu;
+      if (heroTargets.h1En) heroTargets.h1En.innerHTML = copy.h1En;
+      if (heroTargets.h1Ru) heroTargets.h1Ru.innerHTML = copy.h1Ru;
+      if (heroTargets.leadEn) heroTargets.leadEn.textContent = copy.leadEn;
+      if (heroTargets.leadRu) heroTargets.leadRu.textContent = copy.leadRu;
+      if (heroTargets.ctaEn) heroTargets.ctaEn.textContent = copy.ctaEn;
+      if (heroTargets.ctaRu) heroTargets.ctaRu.textContent = copy.ctaRu;
+
+      if (enabled) {
+        console.log('🇬🇧 Splendid! Posh British Mode activated. Put the kettle on!');
+      }
+    }
+
+    // Trigger 1: Click hero photo 5 times within 3 seconds
+    let photoClicks = 0;
+    let photoClickTimer = null;
+    heroPhoto.addEventListener('click', () => {
+      photoClicks += 1;
+      clearTimeout(photoClickTimer);
+      if (photoClicks >= 5) {
+        photoClicks = 0;
+        setPoshMode(!isPosh);
+      } else {
+        photoClickTimer = setTimeout(() => {
+          photoClicks = 0;
+        }, 3000);
+      }
+    });
+
+    // Trigger 2: Type "british" anywhere outside form inputs
+    const secretWord = 'british';
+    let typedBuffer = '';
+    document.addEventListener('keydown', e => {
+      const target = e.target;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key.length !== 1) return;
+      typedBuffer = (typedBuffer + e.key.toLowerCase()).slice(-secretWord.length);
+      if (typedBuffer === secretWord) {
+        typedBuffer = '';
+        setPoshMode(!isPosh);
+      }
+    });
+
+    poshExitBtn.addEventListener('click', () => setPoshMode(false));
+  }
 });
