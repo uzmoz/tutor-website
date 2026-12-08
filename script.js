@@ -444,5 +444,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     poshExitBtn.addEventListener('click', () => setPoshMode(false));
+
+    // Mysterious teacup hint toggle (for mobile tap & keyboard users)
+    const hintWrap = document.getElementById('easter-hint-wrap');
+    const hintBtn = document.getElementById('easter-hint-btn');
+    if (hintWrap && hintBtn) {
+      hintBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const isOpen = hintWrap.classList.toggle('open');
+        hintBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.addEventListener('click', e => {
+        if (hintWrap.classList.contains('open') && !hintWrap.contains(e.target)) {
+          hintWrap.classList.remove('open');
+          hintBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && hintWrap.classList.contains('open')) {
+          hintWrap.classList.remove('open');
+          hintBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
   }
 });
