@@ -629,7 +629,6 @@ body.posh-mode .badge {
   justify-content: center;
   transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
 }
-.easter-hint-btn:hover,
 .easter-hint-wrap.open .easter-hint-btn {
   opacity: 1;
   transform: rotate(-10deg) scale(1.12);
@@ -658,9 +657,22 @@ body.posh-mode .badge {
   z-index: 20;
 }
 
-.easter-hint-wrap:hover .easter-hint-tip,
-.easter-hint-wrap:focus-within .easter-hint-tip,
 .easter-hint-wrap.open .easter-hint-tip {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .easter-hint-btn:hover {
+    opacity: 1;
+    transform: rotate(-10deg) scale(1.12);
+    background: rgba(0, 102, 204, 0.08);
+  }
+
+  .easter-hint-wrap:hover .easter-hint-tip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
 }
