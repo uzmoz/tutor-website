@@ -454,7 +454,6 @@ document.addEventListener('DOMContentLoaded', () => {
       function closeHint() {
         hintWrap.classList.remove('open');
         hintBtn.setAttribute('aria-expanded', 'false');
-        hintBtn.blur();
       }
 
       hintBtn.addEventListener('click', e => {
@@ -470,7 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (hintWrap.classList.contains('open') && !hintWrap.contains(e.target)) closeHint();
       });
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && (hintWrap.classList.contains('open') || document.activeElement === hintBtn)) {
+        if (e.key === 'Escape' && hintWrap.classList.contains('open')) {
           closeHint();
         }
       });
