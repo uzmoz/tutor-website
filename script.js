@@ -1,22 +1,22 @@
 const PAGE_META = {
   home: {
     en: {
-      title: 'Nick Shubin — English Tutor | MSU Alumnus | 6+ Years Experience',
-      description: 'Nick Shubin — Professional English Tutor with 6+ years of experience. MSU Alumnus, TESOL & C2 certified. Specialist in speaking fluency, IELTS (7.5), and ЕГЭ/ОГЭ (88–90) preparation.'
+      title: 'Nick Shubin — Online English Tutor | Speaking, IELTS & ЕГЭ',
+      description: '1-on-1 online English lessons for teens and adults. Speaking fluency, IELTS (up to 7.5), ЕГЭ/ОГЭ (88–90), and job interviews. MSU grad, TESOL & C2. Free trial.'
     },
     ru: {
-      title: 'Николай Шубин — Преподаватель английского | Выпускник МГУ | Опыт 6+ лет',
-      description: 'Николай Шубин — преподаватель английского языка с опытом более 6 лет. Выпускник МГУ, сертификаты TESOL и C2. Разговорная практика, IELTS (7.5), ЕГЭ и ОГЭ (88–90).'
+      title: 'Николай Шубин — Репетитор английского онлайн | IELTS и ЕГЭ',
+      description: 'Индивидуальные уроки английского онлайн: разговорная речь, IELTS (до 7.5), ЕГЭ/ОГЭ (88–90) и собеседования. Выпускник МГУ, TESOL, C2. Пробный урок бесплатно.'
     }
   },
   terms: {
     en: {
       title: 'Terms and Conditions — Nick Shubin',
-      description: 'Terms and Conditions (Public Offer Agreement) — Nick Shubin English Tutoring'
+      description: 'Public Offer Agreement (Terms and Conditions) — Nick Shubin Online English Tutoring'
     },
     ru: {
       title: 'Публичная оферта — Николай Шубин',
-      description: 'Публичная оферта на заключение договора оказания услуг по обучению английскому языку'
+      description: 'Публичная оферта на оказание информационно-консультационных услуг по английскому языку'
     }
   }
 };
@@ -90,7 +90,13 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (_) {
     savedLang = 'en';
   }
+  if (location.hash === '#privacy-ru') savedLang = 'ru';
+  else if (location.hash === '#privacy-en') savedLang = 'en';
   setLang(savedLang);
+  if (location.hash) {
+    const hashTarget = document.getElementById(location.hash.slice(1));
+    if (hashTarget) hashTarget.scrollIntoView();
+  }
 
   document.querySelectorAll('.lang-btn').forEach(button => {
     button.addEventListener('click', () => {

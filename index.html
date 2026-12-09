@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nick Shubin — Professional English Tutor with 6+ years of experience. MSU Alumnus, TESOL & C2 certified. Specialist in speaking fluency, IELTS (7.5), and ЕГЭ/ОГЭ (88–90) preparation.">
-  <title>Nick Shubin — English Tutor | MSU Alumnus | 6+ Years Experience</title>
+  <meta name="description" content="1-on-1 online English lessons for teens and adults. Speaking fluency, IELTS (up to 7.5), ЕГЭ/ОГЭ (88–90), and job interviews. MSU grad, TESOL &amp; C2. Free trial.">
+  <title>Nick Shubin — Online English Tutor | Speaking, IELTS &amp; ЕГЭ</title>
 
   <link rel="canonical" href="https://shubin-english.com/">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -17,17 +17,19 @@
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nick Shubin — English Tutor">
   <meta property="og:url" content="https://shubin-english.com/">
-  <meta property="og:title" content="Nick Shubin — Professional English Tutor">
-  <meta property="og:description" content="Personalized online English lessons for teens & adults. MSU Alumnus, TESOL & C2 certified. Speaking fluency, IELTS (7.5), ЕГЭ/ОГЭ (88–90). Free trial lesson.">
+  <meta property="og:title" content="Nick Shubin — Online English Tutor | Speaking, IELTS &amp; Exams">
+  <meta property="og:description" content="1-on-1 online English lessons with an MSU grad (TESOL &amp; C2, 6+ years). Speaking fluency, IELTS up to 7.5, ЕГЭ/ОГЭ 88–90, and job interviews. Free trial lesson.">
   <meta property="og:image" content="https://shubin-english.com/photo.jpg">
+  <meta property="og:image:alt" content="Nick Shubin — Online English Tutor">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nick Shubin — Professional English Tutor">
-  <meta name="twitter:description" content="Personalized online English lessons for teens & adults. MSU Alumnus, TESOL & C2 certified. Free trial lesson.">
+  <meta name="twitter:title" content="Nick Shubin — Online English Tutor | Speaking, IELTS &amp; Exams">
+  <meta name="twitter:description" content="1-on-1 online English lessons with an MSU grad (TESOL &amp; C2, 6+ years). Speaking fluency, IELTS up to 7.5, ЕГЭ/ОГЭ 88–90, and job interviews. Free trial lesson.">
   <meta name="twitter:image" content="https://shubin-english.com/photo.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,26 +40,92 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Nick Shubin",
-    "alternateName": "Nikolai Shubin",
-    "jobTitle": "English Tutor",
-    "url": "https://shubin-english.com/",
-    "image": "https://shubin-english.com/photo.jpg",
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Lomonosov Moscow State University"
-    },
-    "knowsLanguage": ["en", "ru"],
-    "sameAs": ["https://t.me/uzmoz"],
-    "makesOffer": {
-      "@type": "Offer",
-      "name": "Individual Online English Lesson (50–60 min)",
-      "price": "2000",
-      "priceCurrency": "RUB",
-      "availability": "https://schema.org/InStock",
-      "url": "https://shubin-english.com/#pricing"
-    }
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://shubin-english.com/#tutor",
+        "name": "Nick Shubin",
+        "alternateName": ["Nikolai Shubin", "Николай Шубин"],
+        "jobTitle": "Online English Tutor",
+        "description": "Online English tutor with 6+ years of experience. Lomonosov MSU graduate (UK Area Studies), TESOL and C2 certified. Specializing in speaking fluency, IELTS, EGE/OGE, and job interview preparation.",
+        "url": "https://shubin-english.com/",
+        "image": "https://shubin-english.com/photo.jpg",
+        "email": "mailto:nickolaishubin@gmail.com",
+        "sameAs": ["https://t.me/uzmoz"],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Lomonosov Moscow State University"
+        },
+        "knowsLanguage": ["en", "ru"],
+        "knowsAbout": [
+          "English as a Second Language",
+          "Speaking Fluency",
+          "IELTS Preparation",
+          "EGE English Exam",
+          "OGE English Exam",
+          "Job Interview Preparation",
+          "Business English"
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "TESOL Certificate",
+            "recognizedBy": {
+              "@type": "CollegeOrUniversity",
+              "name": "Arizona State University"
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "C2 Proficiency Certificate",
+            "recognizedBy": {
+              "@type": "EducationalOrganization",
+              "name": "Kaplan International"
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "English Olympiad Coach Diploma",
+            "recognizedBy": {
+              "@type": "CollegeOrUniversity",
+              "name": "RANEPA"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://shubin-english.com/#service",
+        "name": "Individual Online English Lessons",
+        "alternateName": "Индивидуальные онлайн-уроки английского языка",
+        "serviceType": "Online English Tutoring",
+        "provider": { "@id": "https://shubin-english.com/#tutor" },
+        "areaServed": "Worldwide",
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceUrl": "https://shubin-english.com/#contact",
+          "availableLanguage": ["en", "ru"]
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Trial Online English Lesson",
+            "price": "0",
+            "priceCurrency": "RUB",
+            "availability": "https://schema.org/InStock",
+            "url": "https://shubin-english.com/#contact"
+          },
+          {
+            "@type": "Offer",
+            "name": "Individual Online English Lesson (50–60 min)",
+            "price": "2000",
+            "priceCurrency": "RUB",
+            "availability": "https://schema.org/InStock",
+            "url": "https://shubin-english.com/#pricing"
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -100,25 +168,25 @@
 <header class="hero">
   <div class="wrap hero-inner">
     <div class="hero-text">
-      <div class="badge en">6+ Years Experience • MSU Alumnus</div>
-      <div class="badge ru" hidden>6+ лет опыта • Выпускник МГУ</div>
+      <div class="badge en">6+ Years Teaching • MSU Graduate • TESOL &amp; C2</div>
+      <div class="badge ru" hidden>6+ лет практики • Выпускник МГУ • TESOL и C2</div>
 
       <h1>
-        <span class="en">Master <span class="gradient-text">English</span> with a Professional Tutor</span>
-        <span class="ru" hidden>Освойте <span class="gradient-text">английский</span> с профессионалом</span>
+        <span class="en">Speak <span class="gradient-text">English</span> clearly and with confidence</span>
+        <span class="ru" hidden>Говорите на <span class="gradient-text">английском</span> свободно и уверенно</span>
       </h1>
 
-      <p class="lead en">Personalized online lessons for teens and adults. Focus on speaking fluency, exam success, and career growth in a supportive, professional environment.</p>
-      <p class="lead ru" hidden>Индивидуальные онлайн-уроки для подростков и взрослых. Упор на разговорную практику, подготовку к экзаменам и карьерный рост в поддерживающей атмосфере.</p>
+      <p class="lead en">1-on-1 online English lessons for teens and adults. Whether you want to stop hesitating in conversation, pass IELTS or ЕГЭ/ОГЭ, or prepare for interviews — we build lessons around your actual goal.</p>
+      <p class="lead ru" hidden>Индивидуальные онлайн-уроки английского для подростков и взрослых. Помогаю заговорить без заминок, сдать IELTS и ЕГЭ/ОГЭ на высокие баллы и уверенно пройти собеседование.</p>
 
       <div class="cta-group">
         <a href="https://t.me/uzmoz" target="_blank" rel="noopener noreferrer" class="btn primary en" id="hero-cta-en" aria-label="Book a free trial lesson via Telegram">
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.2-.9-.6-1.6-1.5-1.2L2.6 10c-1 .4-.9 1.8.1 2.1l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.7.5 1.7.1 1.9-.7l1.8-15.8zM9.2 13.7l8.3-5.2-6.6 6.4-.3 2.9-1.4-4.1z"/></svg>
-          <span class="cta-label">Book Free Trial</span>
+          <span class="cta-label">Book a Free Trial</span>
         </a>
         <a href="https://t.me/uzmoz" target="_blank" rel="noopener noreferrer" class="btn primary ru" id="hero-cta-ru" hidden aria-label="Записаться на бесплатный урок в Telegram">
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.2-.9-.6-1.6-1.5-1.2L2.6 10c-1 .4-.9 1.8.1 2.1l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.7.5 1.7.1 1.9-.7l1.8-15.8zM9.2 13.7l8.3-5.2-6.6 6.4-.3 2.9-1.4-4.1z"/></svg>
-          <span class="cta-label">Пробный урок бесплатно</span>
+          <span class="cta-label">Записаться на пробный урок</span>
         </a>
         <a href="#pricing" class="btn secondary en">See Pricing</a>
         <a href="#pricing" class="btn secondary ru" hidden>Стоимость</a>
@@ -126,7 +194,7 @@
     </div>
 
     <div class="hero-image">
-      <img id="hero-photo" src="photo.jpg" alt="Nick Shubin — Professional English Tutor" width="280" height="280" loading="eager" fetchpriority="high">
+      <img id="hero-photo" src="photo.jpg" alt="Nick Shubin — Online English Tutor" width="280" height="280" loading="eager" fetchpriority="high">
     </div>
   </div>
 </header>
@@ -138,9 +206,9 @@
         <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       </div>
       <h2 class="card-title en">Speaking &amp; Fluency</h2>
-      <h2 class="card-title ru" hidden>Разговорная практика</h2>
-      <p class="en">Overcome the language barrier through natural conversation. We focus on real-life usage and sounding authentic.</p>
-      <p class="ru" hidden>Преодоление языкового барьера через живое общение. Учимся говорить естественно и уверенно.</p>
+      <h2 class="card-title ru" hidden>Разговорный английский</h2>
+      <p class="en">Get past the pause before you speak. Most of each lesson is real conversation — building natural phrasing, listening skills, and ease with the language.</p>
+      <p class="ru" hidden>Убираем паузу перед тем, как сказать фразу. Большую часть урока вы говорите сами — на живые темы, с естественной лексикой и без страха ошибиться.</p>
     </div>
     <div class="card feature-card">
       <div class="icon-box" aria-hidden="true">
@@ -148,27 +216,27 @@
       </div>
       <h2 class="card-title en">Exam Preparation</h2>
       <h2 class="card-title ru" hidden>Подготовка к экзаменам</h2>
-      <p class="en">Proven results: IELTS scores up to 7.5, plus expert preparation for ЕГЭ and ОГЭ (average scores 88–90).</p>
-      <p class="ru" hidden>Результаты: IELTS до 7.5, а также экспертная подготовка к ЕГЭ и ОГЭ на высокие баллы (88–90).</p>
+      <p class="en">Structured prep for IELTS (student scores up to 7.5) and Russian state exams ЕГЭ and ОГЭ (typical scores 88–90). We drill the exact format and weak spots.</p>
+      <p class="ru" hidden>Чёткая подготовка к IELTS (результаты учеников до 7.5), а также к ЕГЭ и ОГЭ (в среднем 88–90 баллов). Отрабатываем формат, критерии и именно ваши слабые места.</p>
     </div>
     <div class="card feature-card">
       <div class="icon-box" aria-hidden="true">
         <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
       </div>
-      <h2 class="card-title en">Career Growth</h2>
-      <h2 class="card-title ru" hidden>Карьерный рост</h2>
-      <p class="en">Preparation for successful job interviews, international meetings, and professional communication in English.</p>
-      <p class="ru" hidden>Подготовка к собеседованиям, международным встречам и деловому общению на английском языке.</p>
+      <h2 class="card-title en">Work &amp; Interviews</h2>
+      <h2 class="card-title ru" hidden>Английский для работы</h2>
+      <p class="en">Practice for international job interviews, client calls, and daily work communication using the actual vocabulary and scenarios from your field.</p>
+      <p class="ru" hidden>Готовимся к собеседованиям в зарубежные компании, созвонам с коллегами и рабочей переписке — на реальных задачах и лексике из вашей сферы.</p>
     </div>
   </div>
 </section>
 
 <section id="how-it-works" class="section wrap lesson-steps-section">
   <h2 class="section-title en">How Lessons Work</h2>
-  <h2 class="section-title ru" hidden>Как проходят занятия</h2>
+  <h2 class="section-title ru" hidden>Как проходят уроки</h2>
 
-  <p class="lead section-lead en">Each lesson follows a proven structure rooted in best ESL practices — clear, focused, and designed for real progress.</p>
-  <p class="lead section-lead ru" hidden>Каждое занятие построено по проверенной методике — чётко, сфокусированно и нацелено на реальный прогресс.</p>
+  <p class="lead section-lead en">Every 50–60 minute lesson has a clear flow — enough structure to keep you moving forward, and enough room to actually talk.</p>
+  <p class="lead section-lead ru" hidden>Каждый урок (50–60 минут) выстроен по понятной схеме: достаточно структуры, чтобы видеть прогресс, и достаточно времени, чтобы много говорить.</p>
 
   <div class="steps-carousel" role="region" aria-roledescription="carousel" aria-label="Lesson structure steps">
     <button type="button" class="carousel-arrow carousel-prev" id="steps-prev" aria-label="Previous step">
@@ -183,48 +251,48 @@
         </div>
         <h3 class="en">Warm-Up &amp; Review</h3>
         <h3 class="ru" hidden>Разминка и повторение</h3>
-        <p class="en">Quick conversation to activate your English. We revisit key vocabulary and structures from the previous lesson to build retention.</p>
-        <p class="ru" hidden>Короткая беседа для активации английского. Повторяем ключевую лексику и конструкции прошлого урока для закрепления.</p>
+        <p class="en">We start with 5–10 minutes of conversation to switch your brain into English and recycle useful words from last time so they actually stick.</p>
+        <p class="ru" hidden>Начинаем с 5–10 минут живого разговора, чтобы переключиться на английский и заодно закрепить слова и выражения с прошлого урока.</p>
       </div>
       <div class="step-card card" data-step="1">
         <div class="step-number">2</div>
         <div class="step-icon" aria-hidden="true">
           <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
         </div>
-        <h3 class="en">New Material</h3>
-        <h3 class="ru" hidden>Новый материал</h3>
-        <p class="en">A focused mini-lesson on one grammar point or skill area. Clear explanations with real-world examples — no textbook overload.</p>
-        <p class="ru" hidden>Мини-урок по одной грамматической теме или навыку. Понятные объяснения с примерами из жизни — без перегрузки учебниками.</p>
+        <h3 class="en">Focused Topic</h3>
+        <h3 class="ru" hidden>Одна тема за урок</h3>
+        <p class="en">We tackle one grammar point, vocabulary set, or exam skill at a time — explained plainly with real examples instead of pages of dry rules.</p>
+        <p class="ru" hidden>Разбираем одну конкретную тему — грамматику, лексику или экзаменационный навык. Объясняю простым языком на живых примерах, без сухих правил на три страницы.</p>
       </div>
       <div class="step-card card" data-step="2">
         <div class="step-number">3</div>
         <div class="step-icon" aria-hidden="true">
           <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </div>
-        <h3 class="en">Guided Practice</h3>
-        <h3 class="ru" hidden>Практика с поддержкой</h3>
-        <p class="en">You apply what you learned through role-plays, discussions, or exercises. Mistakes are welcome — that's how fluency grows.</p>
-        <p class="ru" hidden>Вы применяете изученное в ролевых играх, обсуждениях или упражнениях. Ошибки приветствуются — так растёт беглость.</p>
+        <h3 class="en">Speaking Practice</h3>
+        <h3 class="ru" hidden>Практика в речи</h3>
+        <p class="en">You use the new language right away in discussions, realistic scenarios, or exam tasks. Mistakes aren't a problem here — they show us what to work on next.</p>
+        <p class="ru" hidden>Сразу пускаем новое в дело: обсуждения, жизненные ситуации или задания формата экзамена. Ошибки здесь полезны — они сразу показывают, что нужно докрутить.</p>
       </div>
       <div class="step-card card" data-step="3">
         <div class="step-number">4</div>
         <div class="step-icon" aria-hidden="true">
           <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </div>
-        <h3 class="en">Feedback &amp; Correction</h3>
-        <h3 class="ru" hidden>Обратная связь</h3>
-        <p class="en">Gentle, real-time corrections on grammar, pronunciation, and word choice. You receive clear notes to review after class.</p>
-        <p class="ru" hidden>Корректная обратная связь по грамматике, произношению и выбору слов в реальном времени. Заметки для повторения после урока.</p>
+        <h3 class="en">Real-Time Notes &amp; Feedback</h3>
+        <h3 class="ru" hidden>Разбор и заметки</h3>
+        <p class="en">I note down pronunciation, phrasing, and grammar points as you speak, then we go over them together without cutting off your flow. You keep the notes after class.</p>
+        <p class="ru" hidden>По ходу речи я фиксирую неточности в грамматике, произношении и подборе слов, а затем мы спокойно их разбираем, не перебивая вас. Все заметки остаются у вас.</p>
       </div>
       <div class="step-card card" data-step="4">
         <div class="step-number">5</div>
         <div class="step-icon" aria-hidden="true">
           <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
-        <h3 class="en">Wrap-Up &amp; Next Steps</h3>
-        <h3 class="ru" hidden>Итоги и план</h3>
-        <p class="en">We summarize what you achieved, set a mini-goal for the week, and outline what's next — so every lesson connects to the bigger picture.</p>
-        <p class="ru" hidden>Подводим итоги, ставим мини-цель на неделю и намечаем следующий шаг — каждое занятие вписывается в общую картину.</p>
+        <h3 class="en">Next Step</h3>
+        <h3 class="ru" hidden>Итог и план</h3>
+        <p class="en">We wrap up with what clicked today and what we'll focus on next. If you want homework between lessons, I'll send targeted practice — never busywork.</p>
+        <p class="ru" hidden>Фиксируем, что сегодня получилось и куда идём дальше. Если хотите домашнее задание — подберу короткую практику по теме, без лишней рутины.</p>
       </div>
     </div>
 
@@ -244,19 +312,19 @@
 
 <section class="section wrap">
   <div class="card glass-panel">
-    <h2 class="en">About My Methodology</h2>
-    <h2 class="ru" hidden>О моем подходе</h2>
-    <p class="en">I am an alumnus of <strong>Moscow State University</strong> (Area Studies, UK specialization) with over 6 years of experience. I provide a professional yet friendly atmosphere where you can make mistakes and grow. My teaching incorporates modern materials and practical scenarios to help you achieve your goals, whether it's fluency or high exam scores.</p>
-    <p class="ru" hidden>Я окончил <strong>МГУ им. М.В. Ломоносова</strong> («Зарубежное регионоведение», специализация: Великобритания). Мой 6-летний опыт позволяет создать комфортную атмосферу для обучения. В работе я использую современные материалы и практические сценарии для достижения ваших целей.</p>
+    <h2 class="en">About Me &amp; How I Teach</h2>
+    <h2 class="ru" hidden>Немного обо мне и о подходе</h2>
+    <p class="en">I graduated from <strong>Lomonosov Moscow State University</strong> (Area Studies, UK specialization) and have been teaching English online for over 6 years. I don't believe in lecturing for an hour or reading slides together — in my lessons, you do most of the talking. I match materials to your level and goals, whether that's feeling comfortable on work calls, passing IELTS, or scoring high on ЕГЭ.</p>
+    <p class="ru" hidden>Я окончил <strong>МГУ им. М.В. Ломоносова</strong> («Зарубежное регионоведение», специализация — Великобритания) и преподаю английский онлайн уже больше 6 лет. На моих уроках нет скучных лекций и чтения слайдов по очереди: большую часть времени говорите вы. Материалы и темп я подбираю под ваш уровень и задачу — будь то рабочие созвоны, IELTS или ЕГЭ.</p>
   </div>
 </section>
 
 <section id="credentials" class="section wrap education-section">
   <h2 class="section-title en">Education &amp; Credentials</h2>
-  <h2 class="section-title ru" hidden>Образование и квалификация</h2>
+  <h2 class="section-title ru" hidden>Образование и сертификаты</h2>
 
-  <p class="lead section-lead en">Academic background and international certifications ensuring the highest standard of teaching.</p>
-  <p class="lead section-lead ru" hidden>Академическая база и международные сертификаты, гарантирующие качество обучения.</p>
+  <p class="lead section-lead en">My degree and teaching certificates — click any document to view it full size.</p>
+  <p class="lead section-lead ru" hidden>Диплом и международные сертификаты — нажмите на любой документ, чтобы открыть его крупнее.</p>
 
   <div class="achievement-carousel-container" id="diploma-gallery">
     <div class="achievement-track">
@@ -305,8 +373,8 @@
 </section>
 
 <section id="results" class="section wrap achievement-section">
-  <h2 class="section-title en">Student Success</h2>
-  <h2 class="section-title ru" hidden>Успехи учеников</h2>
+  <h2 class="section-title en">Student Results</h2>
+  <h2 class="section-title ru" hidden>Результаты учеников</h2>
 
   <div class="achievement-carousel-container" id="achievement-gallery">
     <div class="achievement-track">
@@ -346,7 +414,7 @@
 
   <div class="card price-card">
     <div class="price-header">
-      <h3 class="en">Individual Online Lesson</h3>
+      <h3 class="en">1-on-1 Online Lesson</h3>
       <h3 class="ru" hidden>Индивидуальный онлайн-урок</h3>
 
       <div class="price en">2000 RUB <span class="sub">/ 50–60 min</span></div>
@@ -361,18 +429,18 @@
     <ul class="benefits">
       <li>
         <svg class="icon-benefit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-        <span class="en">Online via Zoom</span>
-        <span class="ru" hidden>Онлайн (Zoom)</span>
+        <span class="en">Live 1-on-1 via Zoom</span>
+        <span class="ru" hidden>Онлайн-занятия в Zoom</span>
       </li>
       <li>
         <svg class="icon-benefit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span class="en">Speaking &amp; fluency focus</span>
-        <span class="ru" hidden>Упор на разговорную практику</span>
+        <span class="en">Tailored to speaking, exams, or work</span>
+        <span class="ru" hidden>Под вашу цель: разговорный, экзамены или работа</span>
       </li>
       <li>
         <svg class="icon-benefit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-        <span class="en">Exam prep available</span>
-        <span class="ru" hidden>Подготовка к экзаменам включена</span>
+        <span class="en">Personal notes after every lesson</span>
+        <span class="ru" hidden>Конспект и разбор ошибок после урока</span>
       </li>
       <li>
         <svg class="icon-benefit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -387,15 +455,15 @@
     </ul>
 
     <div class="price-cta">
-      <a href="#contact" class="btn primary en">Book Free Trial</a>
+      <a href="#contact" class="btn primary en">Book a Free Trial</a>
       <a href="#contact" class="btn primary ru" hidden>Записаться на пробный урок</a>
     </div>
   </div>
 </section>
 
 <section id="contact" class="section wrap contact-form-section">
-  <h2 class="section-title en">Book Your Lesson</h2>
-  <h2 class="section-title ru" hidden>Записаться на занятие</h2>
+  <h2 class="section-title en">Book a Free Trial</h2>
+  <h2 class="section-title ru" hidden>Записаться на пробный урок</h2>
 
   <div class="card form-card">
     <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
@@ -406,36 +474,44 @@
 
       <div class="form-group">
         <label for="name">
-          <span class="en">Name (Optional):</span>
-          <span class="ru" hidden>Имя (необязательно):</span>
+          <span class="en">Your name (optional)</span>
+          <span class="ru" hidden>Ваше имя (необязательно)</span>
         </label>
-        <input type="text" id="name" name="name" class="form-control" autocomplete="name" placeholder="John Doe" data-en-placeholder="John Doe" data-ru-placeholder="Иван Иванов">
+        <input type="text" id="name" name="name" class="form-control" autocomplete="name" placeholder="Alex" data-en-placeholder="Alex" data-ru-placeholder="Алексей">
       </div>
 
       <div class="form-group">
         <label for="email">
-          <span class="en">Email or Telegram:</span>
-          <span class="ru" hidden>Email или Telegram:</span>
+          <span class="en">Telegram or Email</span>
+          <span class="ru" hidden>Telegram или Email</span>
         </label>
-        <input type="text" id="email" name="email" class="form-control" required autocomplete="email" placeholder="@username or email" data-en-placeholder="@username or email" data-ru-placeholder="@username или email">
+        <input type="text" id="email" name="email" class="form-control" required autocomplete="email" placeholder="@username or you@example.com" data-en-placeholder="@username or you@example.com" data-ru-placeholder="@username или email">
       </div>
 
       <div class="form-group">
         <label for="message">
-          <span class="en">What are your goals?</span>
-          <span class="ru" hidden>Какие у вас цели?</span>
+          <span class="en">What's your goal?</span>
+          <span class="ru" hidden>Какая у вас цель?</span>
         </label>
-        <textarea id="message" name="message" class="form-control" placeholder="I want to focus on speaking / prep for IELTS..." data-en-placeholder="I want to focus on speaking / prep for IELTS..." data-ru-placeholder="Хочу подтянуть разговорный / подготовиться к IELTS или ЕГЭ..."></textarea>
+        <textarea id="message" name="message" class="form-control" placeholder="e.g. speak more fluently at work, prep for IELTS 7.0, or ЕГЭ" data-en-placeholder="e.g. speak more fluently at work, prep for IELTS 7.0, or ЕГЭ" data-ru-placeholder="Например: подтянуть разговорный для работы, подготовиться к IELTS или ЕГЭ"></textarea>
       </div>
 
       <p class="form-consent">
-        <span class="en">By submitting this form, you agree to the <a href="terms.html">Terms and Conditions</a> and personal data processing for lesson booking.</span>
-        <span class="ru" hidden>Отправляя форму, вы соглашаетесь с <a href="terms.html">Публичной офертой</a> и обработкой персональных данных для записи на урок.</span>
+        <label for="pd-consent">
+          <input type="checkbox" id="pd-consent" name="pd-consent" value="yes" required>
+          <span class="en">I consent to the <a href="terms.html#privacy-en">processing of my personal data</a> to reply to my inquiry and book lessons.</span>
+          <span class="ru" hidden>Даю согласие на <a href="terms.html#privacy-ru">обработку персональных данных</a> для ответа на заявку и записи на урок.</span>
+        </label>
+      </p>
+
+      <p class="form-consent">
+        <span class="en">Lessons are provided under the <a href="terms.html">Public Offer (Terms and Conditions)</a>.</span>
+        <span class="ru" hidden>Занятия проводятся на условиях <a href="terms.html">Публичной оферты</a>.</span>
       </p>
 
       <div class="text-center">
-        <button type="submit" class="btn primary en">Send Message</button>
-        <button type="submit" class="btn primary ru" hidden>Отправить</button>
+        <button type="submit" class="btn primary en">Send Request</button>
+        <button type="submit" class="btn primary ru" hidden>Отправить заявку</button>
       </div>
 
       <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
@@ -447,8 +523,8 @@
 
 <footer class="footer">
   <div class="wrap">
-    <h2 class="en">Ready to unlock your potential?</h2>
-    <h2 class="ru" hidden>Готовы раскрыть свой потенциал?</h2>
+    <h2 class="en">Have a question or want to try a lesson?</h2>
+    <h2 class="ru" hidden>Есть вопрос или хотите попробовать урок?</h2>
     <div class="contact-links">
       <a href="https://t.me/uzmoz" target="_blank" rel="noopener noreferrer" class="btn secondary" aria-label="Contact via Telegram">
         <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.2-.9-.6-1.6-1.5-1.2L2.6 10c-1 .4-.9 1.8.1 2.1l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.7.5 1.7.1 1.9-.7l1.8-15.8zM9.2 13.7l8.3-5.2-6.6 6.4-.3 2.9-1.4-4.1z"/></svg>
@@ -459,8 +535,8 @@
         Email
       </a>
     </div>
-    <div class="copyright en">© 2026 Nick Shubin • Professional English Tutor</div>
-    <div class="copyright ru" hidden>© 2026 Nick Shubin • Преподаватель английского языка</div>
+    <div class="copyright en">© 2026 Nick Shubin • Online English Tutor</div>
+    <div class="copyright ru" hidden>© 2026 Николай Шубин • Репетитор английского языка</div>
     <div class="terms-link">
       <a href="terms.html" class="en">Terms and Conditions</a>
       <a href="terms.html" class="ru" hidden>Публичная оферта</a>
@@ -482,7 +558,7 @@
   <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
   <div class="lightbox-backdrop"></div>
   <div class="lightbox-content">
-    <img id="lightbox-img" src="" alt="" class="lightbox-img">
+    <img id="lightbox-img" alt="" class="lightbox-img">
     <p id="lightbox-caption" class="lightbox-caption"></p>
   </div>
 </div>
