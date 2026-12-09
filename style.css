@@ -658,9 +658,15 @@ body.posh-mode .badge {
   z-index: 20;
 }
 
-.easter-hint-wrap:hover .easter-hint-tip,
-.easter-hint-wrap:focus-within .easter-hint-tip,
+.easter-hint-btn:focus-visible + .easter-hint-tip,
 .easter-hint-wrap.open .easter-hint-tip {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+@media (hover: hover) {
+  .easter-hint-wrap:hover .easter-hint-tip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }

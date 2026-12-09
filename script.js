@@ -71,6 +71,8 @@ function setLang(lang) {
 
   // Update <html lang>, <title>, and <meta name="description">
   document.documentElement.lang = safeLang;
+  const formStatus = document.getElementById('form-status');
+  if (formStatus) formStatus.hidden = true;
   const pageKey = document.querySelector('.terms-card') ? 'terms' : 'home';
   const meta = PAGE_META[pageKey][safeLang];
   if (meta) {
@@ -449,21 +451,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const hintWrap = document.getElementById('easter-hint-wrap');
     const hintBtn = document.getElementById('easter-hint-btn');
     if (hintWrap && hintBtn) {
+      function closeHint() {
+        hintWrap.classList.remove('open');
+        hintBtn.setAttribute('aria-expanded', 'false');
+        hintBtn.blur();
+      }
+
       hintBtn.addEventListener('click', e => {
         e.stopPropagation();
-        const isOpen = hintWrap.classList.toggle('open');
-        hintBtn.setAttribute('aria-expanded', String(isOpen));
-      });
-      document.addEventListener('click', e => {
-        if (hintWrap.classList.contains('open') && !hintWrap.contains(e.target)) {
-          hintWrap.classList.remove('open');
-          hintBtn.setAttribute('aria-expanded', 'false');
+        if (hintWrap.classList.contains('open')) {
+          closeHint();
+        } else {
+          hintWrap.classList.add('open');
+          hintBtn.setAttribute('aria-expanded', 'true');
         }
       });
+      document.addEventListener('click', e => {
+        if (hintWrap.classList.contains('open') && !hintWrap.contains(e.target)) closeHint();
+      });
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && hintWrap.classList.contains('open')) {
-          hintWrap.classList.remove('open');
-          hintBtn.setAttribute('aria-expanded', 'false');
+        if (e.key === 'Escape' && (hintWrap.classList.contains('open') || document.activeElement === hintBtn)) {
+          closeHint();
         }
       });
     }
