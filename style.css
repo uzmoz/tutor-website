@@ -398,6 +398,13 @@ textarea.form-control { resize: vertical; min-height: 110px; }
   font-size: 13px; color: var(--text-light);
   margin: 0 0 20px; text-align: center;
 }
+.form-consent label {
+  display: inline-flex; align-items: flex-start; gap: 8px;
+  text-align: left; cursor: pointer;
+}
+.form-consent input[type="checkbox"] {
+  margin-top: 3px; flex-shrink: 0; accent-color: var(--primary);
+}
 .form-consent a { color: var(--primary); text-decoration: underline; }
 
 .form-status {
