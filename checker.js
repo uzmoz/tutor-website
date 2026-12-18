@@ -5,24 +5,28 @@
   const I18N = {
     en: {
       navHome: 'Main site',
-      kicker: 'Teacher preview · Russian-L1 ESL',
+      navTerms: 'Terms',
+      footerNote: 'Student error logs stay in your browser only',
+      kicker: 'Teacher tool · Russian-L1 ESL',
       title: 'Homework checker',
-      subtitle: "Drop a student's text, photo, or PDF. Get top 2–3 priority errors, self-correction hints without rewrites, a 3-lesson spiral, and a printable student sheet.",
+      subtitle: "Drop a student's text, photo, or PDF. Get the top 2–3 priority errors, self-correction hints without rewrites, a 3-lesson spiral, and a printable A4 student sheet.",
       labelStudent: 'Student',
-      btnAddStudent: '+ New',
-      labelExam: 'Level / exam',
+      btnAddStudent: 'Add',
+      btnSave: 'Save',
+      btnCancel: 'Cancel',
+      labelExam: 'Level or exam',
       labelMode: 'Output depth',
       modeFull: 'Full (rubric + 3-lesson spiral + warm-up)',
       modeCompact: 'Compact (short A1-A2 homework)',
-      labelCode: 'Invite code (live API only)',
+      labelCode: 'Invite code (live API)',
       labelText: 'Student work',
       btnSample: 'Load sample B1 homework',
-      labelFile: 'Or attach photo / PDF',
+      labelFile: 'Attach photo or PDF',
       dropHint: 'Drop a photo, PDF, or .txt file here, or click to choose',
       btnClear: 'Remove',
       btnCheck: 'Check homework',
-      emptyTitle: 'Ready when you are',
-      emptyDesc: 'Paste a homework paragraph or click "Load sample B1 homework" to preview the teacher summary, student feedback sheet, and recurring error log.',
+      emptyTitle: 'No homework checked yet',
+      emptyDesc: "Paste a student's text or load the B1 sample to see the teacher summary, student feedback sheet, and recurring error log.",
       tabTeacher: 'Teacher summary',
       tabStudent: 'Student feedback',
       tabLog: 'Error log',
@@ -35,31 +39,56 @@
       hStrengths: 'What worked well',
       hHints: 'Things to fix yourself',
       btnSaveLog: 'Save to student log',
+      btnSavedLog: 'Saved to log',
       btnCopyMd: 'Copy Markdown',
       btnExport: 'Export backup',
       hNewErrors: 'From this submission',
-      hSavedHistory: 'Saved history in this browser'
+      hSavedHistory: 'Saved history in this browser',
+      thCriterion: 'Criterion',
+      thBand: 'Band',
+      thEvidence: 'Evidence',
+      thPattern: 'Pattern',
+      thCause: 'Cause',
+      thCount: 'Count',
+      thNext: 'Next review',
+      noRows: 'No rows yet',
+      trackedCount: (n) => n ? `${n} tracked error pattern(s) in this browser` : 'No saved errors yet for this student',
+      previewBanner: 'Preview mode (no live API connected here): showing sample output. Deploy on Netlify with GEMINI_API_KEY to grade any submission live.',
+      attached: (name) => `Attached: ${name}`,
+      statusChecking: 'Checking homework...',
+      statusDone: 'Done',
+      statusSample: 'Sample preview loaded',
+      statusCopied: 'Copied to clipboard',
+      statusCopyFail: 'Copy failed — select and copy manually',
+      statusSaved: (name) => `Saved to ${name}'s browser log`,
+      statusNeedInput: 'Paste student text or attach a file first',
+      statusTooBig: 'File too large (max 6 MB)',
+      statusBadType: 'Unsupported file type. Use JPG, PNG, PDF, or TXT'
     },
     ru: {
       navHome: 'Главная',
-      kicker: 'Превью для преподавателя · ESL (L1 русский)',
+      navTerms: 'Оферта',
+      footerNote: 'Журнал ошибок хранится только в вашем браузере',
+      kicker: 'Инструмент преподавателя · ESL (L1 русский)',
       title: 'Проверка домашек',
-      subtitle: 'Вставьте текст, фото или PDF ученика. Получите 2–3 главные ошибки, подсказки для самопроверки без переписывания, план на 3 урока и чистый лист для ученика в A4 PDF.',
+      subtitle: 'Вставьте текст, фото или PDF ученика. Получите 2–3 главные ошибки, подсказки для самопроверки без переписывания, план на 3 урока и чистый лист A4 для ученика.',
       labelStudent: 'Ученик',
-      btnAddStudent: '+ Добавить',
-      labelExam: 'Уровень / экзамен',
+      btnAddStudent: 'Добавить',
+      btnSave: 'Сохранить',
+      btnCancel: 'Отмена',
+      labelExam: 'Уровень или экзамен',
       labelMode: 'Формат',
       modeFull: 'Полный (рубрика + 3 урока + разминка)',
       modeCompact: 'Компактный (короткая домашка A1–A2)',
-      labelCode: 'Код доступа (для живого API)',
+      labelCode: 'Код доступа (живой API)',
       labelText: 'Работа ученика',
       btnSample: 'Загрузить пример (B1)',
-      labelFile: 'Или прикрепите фото / PDF',
-      dropHint: 'Перетащите фото, PDF или .txt сюда, или нажмите для выбора',
+      labelFile: 'Прикрепить фото или PDF',
+      dropHint: 'Перетащите фото, PDF или .txt сюда или нажмите для выбора',
       btnClear: 'Убрать',
       btnCheck: 'Проверить работу',
-      emptyTitle: 'Готово к проверке',
-      emptyDesc: 'Вставьте текст ученика или нажмите «Загрузить пример (B1)», чтобы посмотреть сводку для учителя, фидбек для ученика и журнал повторяющихся ошибок.',
+      emptyTitle: 'Пока ничего не проверено',
+      emptyDesc: 'Вставьте текст ученика или загрузите пример B1, чтобы увидеть сводку для учителя, фидбек для ученика и журнал повторяющихся ошибок.',
       tabTeacher: 'Для учителя',
       tabStudent: 'Для ученика',
       tabLog: 'Журнал ошибок',
@@ -67,15 +96,36 @@
       hSpiral: 'Спираль на 3 урока и разминка',
       hWarmup: 'Разминка на 5 минут',
       labelAnswers: 'Ответы:',
-      btnCopy: 'Скопировать для Telegram',
+      btnCopy: 'Копировать для Telegram',
       btnPdf: 'Сохранить A4 PDF',
       hStrengths: 'Что получилось хорошо',
       hHints: 'Что поправить самостоятельно',
-      btnSaveLog: 'Сохранить в журнал ученика',
+      btnSaveLog: 'Сохранить в журнал',
+      btnSavedLog: 'Сохранено в журнал',
       btnCopyMd: 'Копировать Markdown',
       btnExport: 'Экспорт бэкапа',
       hNewErrors: 'Из этой работы',
-      hSavedHistory: 'История в этом браузере'
+      hSavedHistory: 'История в этом браузере',
+      thCriterion: 'Критерий',
+      thBand: 'Уровень',
+      thEvidence: 'Комментарий',
+      thPattern: 'Ошибка',
+      thCause: 'Причина',
+      thCount: 'Повторы',
+      thNext: 'Когда повторить',
+      noRows: 'Записей пока нет',
+      trackedCount: (n) => n ? `В журнале браузера: ${n} шт.` : 'Для этого ученика ошибок пока нет',
+      previewBanner: 'Режим превью (живой API здесь не подключён): показан пример разбора. Задеплойте на Netlify с GEMINI_API_KEY для проверки любых работ.',
+      attached: (name) => `Файл: ${name}`,
+      statusChecking: 'Проверяем работу...',
+      statusDone: 'Готово',
+      statusSample: 'Пример загружен',
+      statusCopied: 'Скопировано в буфер',
+      statusCopyFail: 'Не удалось скопировать — выделите текст вручную',
+      statusSaved: (name) => `Сохранено в журнал (${name})`,
+      statusNeedInput: 'Сначала вставьте текст или прикрепите файл',
+      statusTooBig: 'Файл слишком большой (макс. 6 МБ)',
+      statusBadType: 'Поддерживаются только JPG, PNG, PDF и TXT'
     }
   };
 
@@ -145,11 +195,15 @@
     warmup_answers: '1. visited | 2. have known | 3. well | 4. She called me two hours ago.'
   };
 
+  let lang = 'en';
   let students = loadStudents();
-  let attachedFile = null; // { name, mimeType, base64 }
+  let attachedFile = null;
   let lastResult = null;
+  let lastWasDemo = false;
+  let savedForCurrentResult = false;
 
   const $ = (id) => document.getElementById(id);
+  const t = (key) => (I18N[lang] || I18N.en)[key];
 
   function loadStudents() {
     try {
@@ -174,6 +228,10 @@
     return $('studentSelect').value;
   }
 
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
   function renderStudentSelect(selectName) {
     const sel = $('studentSelect');
     const names = Object.keys(students);
@@ -184,25 +242,26 @@
   }
 
   function updateStudentHint() {
-    const s = students[currentStudentName()];
-    const count = s ? s.errors.length : 0;
-    $('studentHistoryHint').textContent = count
-      ? `${count} tracked error pattern(s) in this browser.`
-      : 'No saved errors yet for this student.';
+    const count = students[currentStudentName()]?.errors?.length || 0;
+    $('studentHistoryHint').textContent = t('trackedCount')(count);
   }
 
-  function escapeHtml(str) {
-    return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-
-  function setLang(lang) {
+  function setLang(nextLang) {
+    lang = nextLang === 'ru' ? 'ru' : 'en';
     document.documentElement.lang = lang;
-    document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
-    const dict = I18N[lang] || I18N.en;
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const k = el.dataset.i18n;
-      if (dict[k]) el.textContent = dict[k];
+    document.querySelectorAll('.lang-btn').forEach((b) => {
+      const active = b.dataset.lang === lang;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const val = t(el.dataset.i18n);
+      if (typeof val === 'string') el.textContent = val;
+    });
+    if (attachedFile) $('fileLabel').textContent = t('attached')(attachedFile.name);
+    updateStudentHint();
+    if (lastResult) renderResult(lastResult, lastWasDemo, true);
+    else renderSavedHistory();
   }
 
   function recurrenceClass(label) {
@@ -212,33 +271,33 @@
     return 'new';
   }
 
-  function renderResult(data, isDemo) {
+  function renderResult(data, isDemo, preserveSavedFlag = false) {
     lastResult = data;
+    lastWasDemo = isDemo;
+    if (!preserveSavedFlag) savedForCurrentResult = false;
+
+    const saveBtn = $('saveLogBtn');
+    saveBtn.disabled = savedForCurrentResult;
+    saveBtn.textContent = savedForCurrentResult ? t('btnSavedLog') : t('btnSaveLog');
+
     $('emptyState').classList.add('hidden');
     $('resultContent').classList.remove('hidden');
 
     const banner = $('modeBanner');
-    if (isDemo) {
-      banner.classList.remove('hidden');
-      banner.textContent = 'Preview mode (no live API connected here): showing realistic sample output. Deploy on Netlify with GEMINI_API_KEY to grade any submission live.';
-    } else {
-      banner.classList.add('hidden');
-    }
+    banner.classList.toggle('hidden', !isDemo);
+    if (isDemo) banner.textContent = t('previewBanner');
 
     const compact = $('modeSelect').value === 'compact';
-    $('metaStrip').innerHTML =
-      `<span class="pill">${escapeHtml(currentStudentName())}</span>` +
-      `<span class="pill">${escapeHtml(data.inferred_level || $('examSelect').value)}</span>` +
-      `<span class="pill">${compact ? 'Compact' : 'Full'}</span>`;
+    $('metaLine').textContent = `${currentStudentName()} · ${data.inferred_level || $('examSelect').value} · ${compact ? 'Compact' : 'Full'}`;
 
     $('rubricTable').innerHTML = !compact && data.rubric?.length
-      ? `<table class="data-table"><thead><tr><th>Criterion</th><th>Band</th><th>Evidence</th></tr></thead><tbody>${
+      ? `<table class="data-table"><thead><tr><th>${escapeHtml(t('thCriterion'))}</th><th>${escapeHtml(t('thBand'))}</th><th>${escapeHtml(t('thEvidence'))}</th></tr></thead><tbody>${
           data.rubric.map((r) => `<tr><td>${escapeHtml(r.criterion)}</td><td><strong>${escapeHtml(r.band)}</strong></td><td>${escapeHtml(r.note)}</td></tr>`).join('')
         }</tbody></table>`
       : '';
 
     $('triageList').innerHTML = (data.priority_errors || []).map((e) =>
-      `<li><strong>${escapeHtml(e.pattern)}</strong> <span class="pill ${recurrenceClass(e.recurrence)}">${escapeHtml(e.recurrence)}</span> <span class="pill">${escapeHtml(e.cause)}</span><br><small>"${escapeHtml(e.quote)}"</small></li>`
+      `<li><strong>${escapeHtml(e.pattern)}</strong><span class="tag ${recurrenceClass(e.recurrence)}">${escapeHtml(e.recurrence)}</span><span class="cause-note">${escapeHtml(e.cause)}</span><span class="quote-line">"${escapeHtml(e.quote)}"</span></li>`
     ).join('');
 
     $('spiralBlock').classList.toggle('hidden', compact);
@@ -246,12 +305,10 @@
     $('warmupItems').innerHTML = (data.warmup_items || []).map((w) => `<li>${escapeHtml(w)}</li>`).join('');
     $('warmupKey').textContent = data.warmup_answers || '';
 
-    // Student tab + print header
     $('printMeta').textContent = `${currentStudentName()} · ${data.inferred_level || $('examSelect').value} · ${new Date().toISOString().slice(0, 10)}`;
     $('strengthsList').innerHTML = (data.strengths || []).map((s) => `<li>${escapeHtml(s)}</li>`).join('');
     $('hintsList').innerHTML = (data.hints || []).map((h) => `<li>"${escapeHtml(h.quote)}" &rarr; ${escapeHtml(h.clue)}</li>`).join('');
 
-    // Error log tab
     $('newLogTable').innerHTML = renderLogTable(
       (data.priority_errors || []).map((e) => ({
         pattern: e.pattern,
@@ -264,8 +321,8 @@
   }
 
   function renderLogTable(rows) {
-    if (!rows || !rows.length) return '<p class="field-hint">No rows yet.</p>';
-    return `<table class="data-table"><thead><tr><th>Pattern</th><th>Cause</th><th>Count</th><th>Next review</th></tr></thead><tbody>${
+    if (!rows || !rows.length) return `<p class="field-hint">${escapeHtml(t('noRows'))}</p>`;
+    return `<table class="data-table"><thead><tr><th>${escapeHtml(t('thPattern'))}</th><th>${escapeHtml(t('thCause'))}</th><th>${escapeHtml(t('thCount'))}</th><th>${escapeHtml(t('thNext'))}</th></tr></thead><tbody>${
       rows.map((r) => `<tr><td>${escapeHtml(r.pattern)}</td><td>${escapeHtml(r.cause)}</td><td>${escapeHtml(r.count)}</td><td>${escapeHtml(r.next_review)}</td></tr>`).join('')
     }</tbody></table>`;
   }
@@ -281,15 +338,38 @@
     $('savedHistoryTable').innerHTML = renderLogTable(rows);
   }
 
+  async function copyText(str) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(str);
+        $('statusText').textContent = t('statusCopied');
+        return;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      $('statusText').textContent = t('statusCopied');
+    } catch (_) {
+      $('statusText').textContent = t('statusCopyFail');
+    }
+  }
+
   async function handleFile(file) {
     if (!file) return;
     if (file.size > 6 * 1024 * 1024) {
-      $('statusText').textContent = 'File too large (max 6 MB).';
+      $('statusText').textContent = t('statusTooBig');
       return;
     }
     if (file.type === 'text/plain' || file.name.endsWith('.txt')) {
       $('submissionText').value = await file.text();
-      $('statusText').textContent = `Loaded text from ${file.name}.`;
+      $('statusText').textContent = t('attached')(file.name);
       return;
     }
     if (file.type.startsWith('image/')) {
@@ -299,10 +379,10 @@
       const b64 = await readFileAsBase64(file);
       attachedFile = { name: file.name, mimeType: 'application/pdf', base64: b64 };
     } else {
-      $('statusText').textContent = 'Unsupported file type. Use JPG, PNG, PDF, or TXT.';
+      $('statusText').textContent = t('statusBadType');
       return;
     }
-    $('fileLabel').textContent = `Attached: ${file.name}`;
+    $('fileLabel').textContent = t('attached')(file.name);
     $('clearFileBtn').classList.remove('hidden');
     $('statusText').textContent = '';
   }
@@ -338,7 +418,7 @@
     ev.preventDefault();
     const text = $('submissionText').value.trim();
     if (!text && !attachedFile) {
-      $('statusText').textContent = 'Paste student text or attach a file first.';
+      $('statusText').textContent = t('statusNeedInput');
       return;
     }
 
@@ -346,7 +426,7 @@
     if (code) localStorage.setItem(CODE_KEY, code);
 
     $('checkBtn').disabled = true;
-    $('statusText').textContent = 'Checking homework...';
+    $('statusText').textContent = t('statusChecking');
 
     const payload = {
       student: currentStudentName(),
@@ -369,21 +449,20 @@
       if (!res.ok) {
         if (res.status === 404 && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:')) {
           renderResult(SAMPLE_RESULT, true);
-          $('statusText').textContent = 'Loaded local preview.';
+          $('statusText').textContent = t('statusSample');
           return;
         }
         const err = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
         throw new Error(err.error || `HTTP ${res.status}`);
       }
-      const data = await res.json();
-      renderResult(data, false);
-      $('statusText').textContent = 'Done.';
+      renderResult(await res.json(), false);
+      $('statusText').textContent = t('statusDone');
     } catch (err) {
       if (text === SAMPLE_TEXT) {
         renderResult(SAMPLE_RESULT, true);
-        $('statusText').textContent = 'Loaded preview output.';
+        $('statusText').textContent = t('statusSample');
       } else {
-        $('statusText').textContent = `Could not reach live API (${err.message}). Click "Load sample B1 homework" to test the UI.`;
+        $('statusText').textContent = `API unavailable (${err.message})`;
       }
     } finally {
       $('checkBtn').disabled = false;
@@ -397,9 +476,9 @@
 
   document.querySelectorAll('.tab').forEach((tab) =>
     tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach((t) => {
-        t.classList.toggle('active', t === tab);
-        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      document.querySelectorAll('.tab').forEach((x) => {
+        x.classList.toggle('active', x === tab);
+        x.setAttribute('aria-selected', x === tab ? 'true' : 'false');
       });
       document.querySelectorAll('.tab-pane').forEach((p) =>
         p.classList.toggle('active', p.id === `pane-${tab.dataset.tab}`)
@@ -413,19 +492,34 @@
   });
 
   $('addStudentBtn').addEventListener('click', () => {
-    const name = prompt('Student name or alias (saved only in your browser):');
-    if (!name || !name.trim()) return;
-    const clean = name.trim();
+    $('newStudentRow').classList.remove('hidden');
+    $('newStudentInput').value = '';
+    $('newStudentInput').focus();
+  });
+
+  $('cancelStudentBtn').addEventListener('click', () => {
+    $('newStudentRow').classList.add('hidden');
+  });
+
+  $('confirmStudentBtn').addEventListener('click', () => {
+    const clean = $('newStudentInput').value.trim();
+    if (!clean) return;
     if (!students[clean]) students[clean] = { errors: [] };
     saveStudents();
     renderStudentSelect(clean);
+    $('newStudentRow').classList.add('hidden');
+  });
+
+  $('newStudentInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); $('confirmStudentBtn').click(); }
+    if (e.key === 'Escape') $('cancelStudentBtn').click();
   });
 
   $('loadSampleBtn').addEventListener('click', () => {
     $('submissionText').value = SAMPLE_TEXT;
     $('examSelect').value = 'B1 General English';
     renderResult(SAMPLE_RESULT, true);
-    $('statusText').textContent = 'Sample preview loaded.';
+    $('statusText').textContent = t('statusSample');
   });
 
   const dz = $('dropzone');
@@ -443,29 +537,28 @@
     e.stopPropagation();
     attachedFile = null;
     $('fileInput').value = '';
-    $('fileLabel').textContent = I18N[document.documentElement.lang || 'en'].dropHint;
+    $('fileLabel').textContent = t('dropHint');
     $('clearFileBtn').classList.add('hidden');
   });
 
   $('checkerForm').addEventListener('submit', onSubmit);
 
-  $('copyStudentBtn').addEventListener('click', async () => {
+  $('copyStudentBtn').addEventListener('click', () => {
     if (!lastResult) return;
     const lines = [
-      'What worked well:',
+      `${t('hStrengths')}:`,
       ...(lastResult.strengths || []).map((s) => `- ${s}`),
       '',
-      'Things to fix yourself:',
+      `${t('hHints')}:`,
       ...(lastResult.hints || []).map((h, i) => `${i + 1}. "${h.quote}" -> ${h.clue}`)
     ];
-    await navigator.clipboard.writeText(lines.join('\n'));
-    $('statusText').textContent = 'Student feedback copied.';
+    copyText(lines.join('\n'));
   });
 
   $('printPdfBtn').addEventListener('click', () => window.print());
 
   $('saveLogBtn').addEventListener('click', () => {
-    if (!lastResult?.priority_errors?.length) return;
+    if (savedForCurrentResult || !lastResult?.priority_errors?.length) return;
     const name = currentStudentName();
     const list = students[name].errors;
     for (const err of lastResult.priority_errors) {
@@ -477,21 +570,23 @@
         list.push({ pattern: err.pattern, cause: err.cause, count: 1, next_review: err.next_review || 'Lesson 1 warm-up' });
       }
     }
+    savedForCurrentResult = true;
+    $('saveLogBtn').disabled = true;
+    $('saveLogBtn').textContent = t('btnSavedLog');
     saveStudents();
     updateStudentHint();
     renderSavedHistory();
-    $('statusText').textContent = `Saved to ${name}'s browser log.`;
+    $('statusText').textContent = t('statusSaved')(name);
   });
 
-  $('copyLogBtn').addEventListener('click', async () => {
+  $('copyLogBtn').addEventListener('click', () => {
     if (!lastResult?.priority_errors?.length) return;
     const md = [
       '| Pattern | Cause | Count | Next review |',
       '| :--- | :--- | :--- | :--- |',
       ...lastResult.priority_errors.map((e) => `| ${e.pattern} | ${e.cause} | ${e.recurrence} | ${e.next_review || 'Lesson 1 warm-up'} |`)
     ].join('\n');
-    await navigator.clipboard.writeText(md);
-    $('statusText').textContent = 'Markdown table copied.';
+    copyText(md);
   });
 
   $('exportBtn').addEventListener('click', () => {

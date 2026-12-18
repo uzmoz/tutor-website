@@ -86,6 +86,19 @@ export default async (req) => {
   if (!text && !file?.base64) {
     return Response.json({ error: 'Provide student text or an attached file.' }, { status: 400 });
   }
+  if (typeof text === 'string' && text.length > 12000) {
+    return Response.json({ error: 'Text exceeds 12,000 character limit.' }, { status: 413 });
+  }
+
+  const ALLOWED_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp', 'application/pdf']);
+  if (file?.base64) {
+    if (!ALLOWED_MIMES.has(file.mimeType)) {
+      return Response.json({ error: 'Unsupported file type.' }, { status: 400 });
+    }
+    if (String(file.base64).length > 8_500_000) {
+      return Response.json({ error: 'Attached file too large (max ~6 MB).' }, { status: 413 });
+    }
+  }
 
   const parts = [
     {
