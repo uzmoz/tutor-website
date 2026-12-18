@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ESL homework checker for teachers of Russian-speaking learners (CEFR A1-C1, IELTS, EGE). Error triage, self-correction hints, 3-lesson spiral, and A4 student PDF.">
+  <meta name="robots" content="noindex">
+  <title>Homework Checker — Nick Shubin</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0066cc">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="checker.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="nav no-print" aria-label="Primary navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">Nick Shubin</a>
+      <div class="nav-links">
+        <a href="index.html" data-i18n="navHome">Main site</a>
+        <a href="https://github.com/uzmoz/esl-tutor-skills" target="_blank" rel="noopener">GitHub skills</a>
+      </div>
+      <div class="langs" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true" aria-label="Switch to English">EN</button>
+        <button class="lang-btn" type="button" data-lang="ru" aria-pressed="false" aria-label="Переключить на русский">RU</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="wrap checker-main">
+    <header class="checker-header no-print">
+      <p class="checker-kicker" data-i18n="kicker">Teacher tool · Russian-L1 ESL</p>
+      <h1 data-i18n="title">Homework checker</h1>
+      <p class="checker-sub" data-i18n="subtitle">Drop a student's text, photo, or PDF. Get the top 2–3 priority errors, self-correction hints without rewrites, a 3-lesson spiral, and a printable A4 student sheet.</p>
+    </header>
+
+    <section class="checker-grid">
+      <form id="checkerForm" class="card glass-panel checker-form no-print" novalidate>
+        <div class="form-row two-col">
+          <div class="field">
+            <label for="studentSelect" data-i18n="labelStudent">Student</label>
+            <div class="inline-add">
+              <select id="studentSelect" aria-label="Student"></select>
+              <button type="button" id="addStudentBtn" class="btn secondary btn-compact" data-i18n="btnAddStudent">Add</button>
+            </div>
+            <div id="newStudentRow" class="inline-add new-student-row hidden">
+              <input id="newStudentInput" type="text" maxlength="40" placeholder="Alias (e.g. Alex B1)">
+              <button type="button" id="confirmStudentBtn" class="btn primary btn-compact" data-i18n="btnSave">Save</button>
+              <button type="button" id="cancelStudentBtn" class="btn secondary btn-compact" data-i18n="btnCancel">Cancel</button>
+            </div>
+            <p id="studentHistoryHint" class="field-hint"></p>
+          </div>
+
+          <div class="field">
+            <label for="examSelect" data-i18n="labelExam">Level or exam</label>
+            <select id="examSelect">
+              <option value="A2 General English">A2 General English</option>
+              <option value="B1 General English" selected>B1 General English</option>
+              <option value="B2 General English">B2 General English</option>
+              <option value="C1 General English">C1 General English</option>
+              <option value="IELTS Academic">IELTS Academic</option>
+              <option value="EGE Writing (Tasks 37-38)">ЕГЭ Письмо (37–38)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <div class="field">
+            <label for="modeSelect" data-i18n="labelMode">Output depth</label>
+            <select id="modeSelect">
+              <option value="full" selected data-i18n="modeFull">Full (rubric + 3-lesson spiral + warm-up)</option>
+              <option value="compact" data-i18n="modeCompact">Compact (short A1-A2 homework)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="accessCode" data-i18n="labelCode">Invite code (live API)</label>
+            <input id="accessCode" type="password" autocomplete="off" placeholder="Optional in preview">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-bar">
+            <label for="submissionText" data-i18n="labelText">Student work</label>
+            <button type="button" id="loadSampleBtn" class="link-btn" data-i18n="btnSample">Load sample B1 homework</button>
+          </div>
+          <textarea id="submissionText" rows="6" placeholder="Paste the student's paragraph, essay, or speaking transcript"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fileInput" data-i18n="labelFile">Attach photo or PDF</label>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Attach homework file">
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.txt" hidden>
+            <span id="fileLabel" data-i18n="dropHint">Drop a photo, PDF, or .txt file here, or click to choose</span>
+            <button type="button" id="clearFileBtn" class="link-btn hidden" data-i18n="btnClear">Remove</button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="checkBtn" class="btn primary btn-compact" data-i18n="btnCheck">Check homework</button>
+          <span id="statusText" class="status-text" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <section id="resultPanel" class="card glass-panel result-panel" aria-live="polite">
+        <div id="emptyState" class="empty-state no-print">
+          <p class="empty-title" data-i18n="emptyTitle">No homework checked yet</p>
+          <p class="empty-desc" data-i18n="emptyDesc">Paste a student's text or load the B1 sample to see the teacher summary, student feedback sheet, and recurring error log.</p>
+        </div>
+
+        <div id="resultContent" class="hidden">
+          <div id="modeBanner" class="mode-banner no-print hidden"></div>
+
+          <div class="tabs no-print" role="tablist">
+            <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="teacher" data-i18n="tabTeacher">Teacher summary</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="student" data-i18n="tabStudent">Student feedback</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="log" data-i18n="tabLog">Error log</button>
+          </div>
+
+          <!-- Tab 1: Teacher Summary -->
+          <div id="pane-teacher" class="tab-pane active no-print">
+            <p class="meta-line" id="metaLine"></p>
+            <h2 data-i18n="hScorecard">Scorecard and error triage</h2>
+            <div id="rubricTable"></div>
+            <ol id="triageList" class="clean-list"></ol>
+
+            <div id="spiralBlock">
+              <h2 data-i18n="hSpiral">3-lesson spiral and warm-up</h2>
+              <ul id="spiralList" class="clean-list"></ul>
+              <div class="warmup-box">
+                <h3 data-i18n="hWarmup">5-minute warm-up</h3>
+                <ol id="warmupItems" class="clean-list"></ol>
+                <p class="answer-key"><strong data-i18n="labelAnswers">Answers:</strong> <span id="warmupKey"></span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Student Feedback (only section printed to A4 PDF) -->
+          <div id="pane-student" class="tab-pane print-sheet">
+            <div class="print-only print-header">
+              <div class="print-title">English Homework Feedback</div>
+              <div id="printMeta" class="print-meta"></div>
+            </div>
+
+            <div class="pane-actions no-print">
+              <button type="button" id="copyStudentBtn" class="btn secondary btn-compact" data-i18n="btnCopy">Copy for Telegram</button>
+              <button type="button" id="printPdfBtn" class="btn primary btn-compact" data-i18n="btnPdf">Save A4 PDF</button>
+            </div>
+
+            <h2 data-i18n="hStrengths">What worked well</h2>
+            <ul id="strengthsList" class="clean-list"></ul>
+
+            <h2 data-i18n="hHints">Things to fix yourself</h2>
+            <ol id="hintsList" class="clean-list"></ol>
+          </div>
+
+          <!-- Tab 3: Error Log -->
+          <div id="pane-log" class="tab-pane no-print">
+            <div class="pane-actions">
+              <button type="button" id="saveLogBtn" class="btn primary btn-compact" data-i18n="btnSaveLog">Save to student log</button>
+              <button type="button" id="copyLogBtn" class="btn secondary btn-compact" data-i18n="btnCopyMd">Copy Markdown</button>
+              <button type="button" id="exportBtn" class="btn secondary btn-compact" data-i18n="btnExport">Export backup</button>
+            </div>
+
+            <h2 data-i18n="hNewErrors">From this submission</h2>
+            <div id="newLogTable"></div>
+
+            <h2 data-i18n="hSavedHistory">Saved history in this browser</h2>
+            <div id="savedHistoryTable"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="checker-footer wrap no-print">
+    <p>
+      <a href="index.html">shubin-english.com</a> ·
+      <a href="terms.html" data-i18n="navTerms">Terms</a> ·
+      <span data-i18n="footerNote">Student error logs stay in your browser only</span>
+    </p>
+  </footer>
+
+  <script src="checker.js"></script>
+</body>
+</html>
