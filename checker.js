@@ -367,41 +367,49 @@
       $('statusText').textContent = t('statusTooBig');
       return;
     }
-    if (file.type === 'text/plain' || file.name.endsWith('.txt')) {
-      $('submissionText').value = await file.text();
-      $('statusText').textContent = t('attached')(file.name);
-      return;
-    }
-    if (file.type.startsWith('image/')) {
-      const compressed = await resizeImageToJpeg(file, 1200);
-      attachedFile = { name: file.name, mimeType: 'image/jpeg', base64: compressed };
-    } else if (file.type === 'application/pdf') {
-      const b64 = await readFileAsBase64(file);
-      attachedFile = { name: file.name, mimeType: 'application/pdf', base64: b64 };
-    } else {
+    try {
+      if (file.type === 'text/plain' || file.name.endsWith('.txt')) {
+        $('submissionText').value = await file.text();
+        $('statusText').textContent = t('attached')(file.name);
+        return;
+      }
+      if (file.type.startsWith('image/')) {
+        const compressed = await resizeImageToJpeg(file, 1200);
+        attachedFile = { name: file.name, mimeType: 'image/jpeg', base64: compressed };
+      } else if (file.type === 'application/pdf') {
+        const b64 = await readFileAsBase64(file);
+        attachedFile = { name: file.name, mimeType: 'application/pdf', base64: b64 };
+      } else {
+        $('statusText').textContent = t('statusBadType');
+        return;
+      }
+      $('fileLabel').textContent = t('attached')(file.name);
+      $('clearFileBtn').classList.remove('hidden');
+      $('statusText').textContent = '';
+    } catch (_) {
       $('statusText').textContent = t('statusBadType');
-      return;
     }
-    $('fileLabel').textContent = t('attached')(file.name);
-    $('clearFileBtn').classList.remove('hidden');
-    $('statusText').textContent = '';
   }
 
-  function readFileAsBase64(file) {
+  function readFileAsDataUrl(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result).split(',')[1]);
+      reader.onload = () => resolve(String(reader.result));
       reader.onerror = reject;
       reader.readAsDataURL(file);
     });
   }
 
-  function resizeImageToJpeg(file, maxWidth) {
+  async function readFileAsBase64(file) {
+    return (await readFileAsDataUrl(file)).split(',')[1];
+  }
+
+  async function resizeImageToJpeg(file, maxWidth) {
+    // Use data: URL (not blob:) so strict CSP img-src 'self' data: in _headers allows it
+    const dataUrl = await readFileAsDataUrl(file);
     return new Promise((resolve, reject) => {
       const img = new Image();
-      const url = URL.createObjectURL(file);
       img.onload = () => {
-        URL.revokeObjectURL(url);
         const scale = Math.min(1, maxWidth / img.width);
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(img.width * scale);
@@ -410,7 +418,7 @@
         resolve(canvas.toDataURL('image/jpeg', 0.82).split(',')[1]);
       };
       img.onerror = reject;
-      img.src = url;
+      img.src = dataUrl;
     });
   }
 
@@ -591,11 +599,12 @@
 
   $('exportBtn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(students, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = url;
     a.download = `esl-error-logs-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
-    URL.revokeObjectURL(a.href);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
   // Init

@@ -1,5 +1,12 @@
 // Stateless ESL Homework Checker — zero external dependencies (uses native fetch + GEMINI_API_KEY)
-// shortcut: no server-side rate-limit store; relies on CHECKER_ACCESS_CODE + API key monthly cap.
+// shortcut: no server-side rate-limit store; relies on required CHECKER_ACCESS_CODE + API key monthly cap.
+import { timingSafeEqual } from 'node:crypto';
+
+function safeEquals(a, b) {
+  const ab = Buffer.from(String(a || ''));
+  const bb = Buffer.from(String(b || ''));
+  return ab.length === bb.length && timingSafeEqual(ab, bb);
+}
 
 const SYSTEM_PROMPT = `You are an experienced ESL teacher checking homework for a Russian-speaking learner (A1-C1, General English, IELTS, or Russian EGE Tasks 37-38).
 Follow these rules strictly:
@@ -66,7 +73,10 @@ export default async (req) => {
   }
 
   const requiredCode = process.env.CHECKER_ACCESS_CODE;
-  if (requiredCode && req.headers.get('x-access-code') !== requiredCode) {
+  if (!requiredCode) {
+    return Response.json({ error: 'CHECKER_ACCESS_CODE is not configured on Netlify.' }, { status: 503 });
+  }
+  if (!safeEquals(req.headers.get('x-access-code'), requiredCode)) {
     return Response.json({ error: 'Invalid invite code' }, { status: 401 });
   }
 
@@ -100,9 +110,12 @@ export default async (req) => {
     }
   }
 
+  const safePrior = Array.isArray(priorErrors) ? priorErrors.slice(0, 30) : [];
+  const priorJson = JSON.stringify(safePrior).slice(0, 4000);
+
   const parts = [
     {
-      text: `Target level/exam: ${exam}\nMode: ${mode}\nPrior tracked errors: ${JSON.stringify(priorErrors)}\n\nStudent submission:\n${text || '(see attached image/PDF)'}`
+      text: `Target level/exam: ${String(exam).slice(0, 80)}\nMode: ${mode === 'compact' ? 'compact' : 'full'}\nPrior tracked errors: ${priorJson}\n\nStudent submission:\n${text || '(see attached image/PDF)'}`
     }
   ];
 
@@ -111,25 +124,34 @@ export default async (req) => {
   }
 
   const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
-  const apiRes = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents: [{ role: 'user', parts }],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        responseSchema: RESPONSE_SCHEMA,
-        temperature: 0.3
-      }
-    })
-  });
+  let apiRes;
+  try {
+    apiRes = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      signal: AbortSignal.timeout(45000),
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: RESPONSE_SCHEMA,
+          temperature: 0.3
+        }
+      })
+    });
+  } catch (err) {
+    return Response.json({ error: err?.name === 'TimeoutError' ? 'AI request timed out' : 'AI request failed' }, { status: 504 });
+  }
 
   if (!apiRes.ok) {
-    const detail = await apiRes.text();
-    return Response.json({ error: `Gemini API error (${apiRes.status})`, detail: detail.slice(0, 300) }, { status: 502 });
+    console.error('Gemini API error:', apiRes.status, (await apiRes.text()).slice(0, 300));
+    return Response.json({ error: `AI service error (${apiRes.status})` }, { status: 502 });
   }
 
   const raw = await apiRes.json();
